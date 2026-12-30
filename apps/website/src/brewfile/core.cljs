@@ -159,11 +159,6 @@
   [content]
   [:code content])
 
-(defn header
-  []
-  [:div.header
-   [:span "A project by " [:a {:href (home-page-url)} "Jesse Claven"] "."]])
-
 (defn intro
   []
   [:div
@@ -236,7 +231,6 @@
 (defn ui
   []
   [:div
-   [header]
    [:div.container
     [intro]
     [search]
