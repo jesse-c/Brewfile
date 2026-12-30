@@ -91,6 +91,12 @@ describe App do
     end
 
     describe "when generating brewfiles" do
+      it "installs mitmproxy as a cask for Dev-HTTP" do
+        get "/api/generate/Dev-HTTP.txt"
+        _(last_response.body.lines(chomp: true)).must_include "brew install --cask mitmproxy"
+        _(last_response.body).wont_include "mitmxproxy"
+      end
+
       it "generates a combined brewfile" do
         get "/api/generate/Neovim,Privacy"
         _(last_response.status).must_equal 200

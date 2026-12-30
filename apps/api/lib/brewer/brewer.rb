@@ -102,7 +102,7 @@ class Brewer
     when :brew
       "brew install #{entry.name} #{entry.options.fetch(:args, []).map { |arg| "--#{arg}" }.join(" ")}"
     when :cask
-      "brew cask install #{entry.name} #{entry.options.fetch(:args, []).map { |arg| "--#{arg}" }.join(" ")}"
+      "brew install --cask #{entry.name} #{entry.options.fetch(:args, []).map { |arg| "--#{arg}" }.join(" ")}"
     when :mac_app_store
       "mas install #{entry.options[:id]}"
     when :tap
