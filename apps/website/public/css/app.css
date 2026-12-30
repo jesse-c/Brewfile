@@ -1,4 +1,29 @@
+:root {
+  color-scheme: light dark;
+  --page: #FFFFFF;
+  --text: #000000;
+  --field: #FFFFFF;
+  --border: #000000;
+  --code: #E5E5E5;
+  --accent: #0000F4;
+  --accent-hover: #4040FF;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #141519;
+    --text: #F1F2F6;
+    --field: #202228;
+    --border: #90949F;
+    --code: #30323B;
+    --accent: #A2B4FF;
+    --accent-hover: #C8D2FF;
+  }
+}
+
 body {
+  background-color: var(--page);
+  color: var(--text);
   font-family: 'Karla', sans-serif;
   font-size: 14px;
   margin: 0;
@@ -12,27 +37,27 @@ h2 {
 hr {
   margin: 30px 0;
   border: 0;
-  border-bottom: 1px solid #000000;
+  border-bottom: 1px solid var(--border);
 }
 
 code {
-  background-color: #E5E5E5;
+  background-color: var(--code);
   padding: 3px;
   font-size: 12px;
 }
 
 a {
-  color: #0000F4;
+  color: var(--accent);
   text-decoration: underline;
   transition: color 0.2s linear;
 }
 
 a:visited {
-  color: #0000F4;
+  color: var(--accent);
 }
 
 a:hover {
-  color: #4040FF;
+  color: var(--accent-hover);
 }
 
 .container {
@@ -64,7 +89,7 @@ a:hover {
 }
 
 .header a:hover {
-  color: #4040FF;
+  color: var(--accent-hover);
 }
 
 .search {
@@ -72,11 +97,13 @@ a:hover {
 }
 
 .search-input {
+  background-color: var(--field);
+  color: inherit;
   height: 30px;
   width: 330px;
   padding: 0 7px;
   border-radius: 2px;
-  border: 1px solid #000000;
+  border: 1px solid var(--border);
 }
 
 .search-input:focus {
@@ -91,8 +118,8 @@ a:hover {
   font-weight: bold;
   font-size: 14px;
   border-radius: 3px;
-  background-color: #0000F4;
-  color: #FFFFFF;
+  background-color: var(--accent);
+  color: var(--page);
   text-decoration: none;
   transition: background-color 0.2s linear;
   display: flex;
@@ -100,12 +127,12 @@ a:hover {
 }
 
 .generate-button:visited {
-  color: #FFFFFF;
+  color: var(--page);
 }
 
 .generate-button:hover {
-  color: #FFFFFF;
-  background-color: #4040FF;
+  color: var(--page);
+  background-color: var(--accent-hover);
 }
 
 .selected {
@@ -117,16 +144,16 @@ a:hover {
 .selected div {
   padding: 2px 10px;
   margin: 0 5px;
-  border: 1px dashed #000000;
+  border: 1px dashed var(--border);
   cursor: pointer;
   border-radius: 2px;
   transition: 0.2s linear;
 }
 
 .selected div:hover {
-  color: #FFFFFF;
-  background-color: #000000;
-  border: 1px solid #000000;
+  color: var(--page);
+  background-color: var(--text);
+  border: 1px solid var(--text);
 }
 
 .selected div:nth-of-type(1) {
@@ -135,8 +162,8 @@ a:hover {
 
 .term-chooser {
   position: absolute;
-  background-color: #FFFFFF;
-  border: 1px solid #000000;
+  background-color: var(--field);
+  border: 1px solid var(--border);
   margin: -1px 0 0 0;
   padding: 0;
   width: 344px;
@@ -157,8 +184,8 @@ a:hover {
 
 .term-chooser li:hover {
   cursor: pointer;
-  color: #FFFFFF;
-  background-color: #000000;
+  color: var(--page);
+  background-color: var(--text);
 }
 
 .templates-header {
