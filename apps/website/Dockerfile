@@ -1,11 +1,11 @@
 # syntax=docker/dockerfile:1
 
+FROM node:22-bookworm-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e AS node
 FROM clojure:temurin-21-tools-deps-1.12.6.1673-bookworm-slim AS build
 
-RUN apt-get update && apt-get install -y apt-transport-https curl
-RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
-RUN apt-get install -y nodejs
-RUN node -v
+COPY --from=node /usr/local/bin/node /usr/local/bin/node
+COPY --from=node /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/npm
+RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm
 
 COPY ./ /usr/app
 
