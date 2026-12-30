@@ -2,6 +2,8 @@
 
 root * /usr/share/caddy
 
+header Content-Security-Policy "default-src 'self'; script-src 'self' https://plausible.io/js/script.js; connect-src 'self' https://plausible.io/api/event; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+
 # Serve static files
 file_server
 
