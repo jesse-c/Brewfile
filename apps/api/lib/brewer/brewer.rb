@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 require "pathname"
-require_relative "../homebrew-bundle/lib/bundle/dsl"
+require_relative "template"
 
 # Brewer operates on a collection of Brewfiles, allowing you to list, search,
 # and generate new ones.
@@ -36,8 +36,6 @@ class Brewer
       .sort
   end
 
-  # rubocop:disable Metrics/MethodLength
-  # rubocop:disable Metrics/AbcSize
   def generate(queries)
     sources = match(queries)
 
@@ -49,29 +47,12 @@ class Brewer
 
     byline = ["# brewfile.io", "# Generated from #{names}", ""]
 
-    brewfiles = sources.map { |_, b| b.entries }
-                       .flatten
-                       .map { |e| entry_to_s(e).strip }
-                       .sort
-
-    byline + brewfiles
+    byline + sources.values.flatten.sort
   end
 
-  # rubocop:enable Metrics/MethodLength
-  # rubocop:enable Metrics/AbcSize
-
   def load_brewfiles(root_path)
-    @paths = Dir.entries(root_path)
-                .select { |e| File.extname(e) == EXTENSION }
-                .map { |e| Pathname.new(e) }
-
-    @paths.each_with_object({}) do |path, collection|
-      content = root_path
-        .join(path)
-        .expand_path
-        .read
-
-      collection[path] = Bundle::Dsl.new(content)
+    root_path.children.select { |path| path.extname == EXTENSION }.to_h do |path|
+      [path.basename, Template.read(path)]
     end
   end
 
@@ -94,24 +75,4 @@ class Brewer
       queries.any? { |query| path == query.downcase }
     end
   end
-
-  # rubocop:disable Metrics/MethodLength
-  # rubocop:disable Metrics/AbcSize
-  def entry_to_s(entry)
-    case entry.type
-    when :brew
-      "brew install #{entry.name} #{entry.options.fetch(:args, []).map { |arg| "--#{arg}" }.join(" ")}"
-    when :cask
-      "brew install --cask #{entry.name} #{entry.options.fetch(:args, []).map { |arg| "--#{arg}" }.join(" ")}"
-    when :mac_app_store
-      "mas install #{entry.options[:id]}"
-    when :tap
-      "brew tap #{entry.name} #{entry.options[:clone_target]}"
-    else
-      raise "unknown entry type: #{entry.type}"
-    end
-  end
-
-  # rubocop:enable Metrics/MethodLength
-  # rubocop:enable Metrics/AbcSize
 end

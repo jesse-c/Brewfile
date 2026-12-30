@@ -8,6 +8,17 @@ Find—and combine—useful Brewfiles.
 
 If you'd like to add/remove/update any templates, feel free to open a PR.
 
+Templates in `apps/api/lib/brewfiles` are data. Use one declaration per line, as in the following example.
+
+```ruby
+tap "homebrew/core"
+brew "vim", args: ["with-lua"]
+cask "mitmproxy"
+mas "Example", id: 123
+```
+
+Blank lines and full-line comments are ignored. The parser also accepts the existing `restart_service: :changed` annotation without generating a service command. Unsupported declarations stop the API at startup and identify the file and line.
+
 ## Running locally
 
 ### Build
