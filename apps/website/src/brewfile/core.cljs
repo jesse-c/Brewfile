@@ -8,20 +8,13 @@
    ;; Import the createRoot API from react-dom/client for React 18+ compatibility
    ["react-dom/client" :as react-dom-client]))
 
-
 ;; -- Debugging aids ----------------------------------------------------------
-
 
 (enable-console-print!)
 
-
 ;; -- Domino 1 - Event Dispatch -----------------------------------------------
 
-
-
-
 ;; -- Domino 2 - Event Handlers -----------------------------------------------
-
 
 (defn seq-contains?
   [coll item]
@@ -78,7 +71,6 @@
 
 ;; -- Domino 4 - Query  -------------------------------------------------------
 
-
 (rf/reg-sub
  :term
  (fn [db _]
@@ -100,7 +92,6 @@
    (:terms-focused db)))
 
 ;; -- Domino 5 - View Functions ----------------------------------------------
-
 
 (def brewfiles
   ["Core" "DNS" "Dev-Go" "Dev-HTTP" "Neovim" "Privacy" "Python" "Vim"])

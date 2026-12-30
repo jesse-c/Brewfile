@@ -30,9 +30,9 @@
   (testing "clear-cache-and-render! clears subscription cache"
     (let [spy-called (atom false)
           orig-clear-subscription-cache rf/clear-subscription-cache!]
-      (with-redefs [rf/clear-subscription-cache! (fn [] 
-                                                  (reset! spy-called true)
-                                                  (orig-clear-subscription-cache))]
+      (with-redefs [rf/clear-subscription-cache! (fn []
+                                                   (reset! spy-called true)
+                                                   (orig-clear-subscription-cache))]
         (core/clear-cache-and-render!)
         (is @spy-called)))))
 
@@ -40,7 +40,7 @@
   (testing "init function dispatches initialize event"
     (let [dispatched (atom nil)]
       (with-redefs [rf/dispatch-sync (fn [event]
-                                      (reset! dispatched event))]
+                                       (reset! dispatched event))]
         (core/init)
         (is (= [:initialize] @dispatched))))))
 
@@ -54,8 +54,8 @@
           mock-root (atom {:render (fn [_] (swap! render-called inc))})]
 
       (with-redefs [react-dom-client/createRoot (fn [_]
-                                                 (swap! create-root-called inc)
-                                                 @mock-root)]
+                                                  (swap! create-root-called inc)
+                                                  @mock-root)]
         ;; First render should create root and call render
         (core/render)
         (is (= 1 @create-root-called))

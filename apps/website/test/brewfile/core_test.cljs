@@ -24,15 +24,15 @@
     (is (core/seq-contains? ["a" "b" "c"] "a"))
     (is (core/seq-contains? ["a" "b" "c"] "b"))
     (is (core/seq-contains? ["a" "b" "c"] "c")))
-  
+
   (testing "seq-contains? returns false when item is not in collection"
     (is (not (core/seq-contains? ["a" "b" "c"] "d")))
     (is (not (core/seq-contains? [] "a"))))
-  
+
   (testing "seq-contains? works with different types"
     (is (core/seq-contains? [1 2 3] 1))
     (is (not (core/seq-contains? [1 2 3] "1"))))
-  
+
   (testing "seq-contains? with empty collection"
     (is (not (core/seq-contains? [] "anything")))))
 
@@ -41,7 +41,7 @@
     (is (= "/api/generate/Core.txt" (core/selected-to-href ["Core"])))
     (is (= "/api/generate/Core,DNS.txt" (core/selected-to-href ["Core" "DNS"])))
     (is (= "/api/generate/Core,DNS,Python.txt" (core/selected-to-href ["Core" "DNS" "Python"]))))
-  
+
   (testing "selected-to-href with empty list"
     (is (= "/api/generate/.txt" (core/selected-to-href [])))))
 
@@ -69,7 +69,7 @@
      (let [selected @(rf/subscribe [:selected])]
        (is (= ["Core"] selected))
        (is (core/seq-contains? selected "Core")))))
-  
+
   (testing "term-select doesn't add duplicates"
     (rf-test/run-test-sync
      (rf/dispatch [:term-select "Core"])
@@ -85,7 +85,7 @@
      (let [selected @(rf/subscribe [:selected])]
        (is (= ["DNS"] selected))
        (is (not (core/seq-contains? selected "Core"))))))
-  
+
   (testing "term-unselect does nothing for non-selected terms"
     (rf-test/run-test-sync
      (rf/dispatch [:term-select "Core"])
@@ -97,15 +97,15 @@
     (rf-test/run-test-sync
      (rf/dispatch [:search-focus])
      (is (true? @(rf/subscribe [:search-focused])))
-     
+
      (rf/dispatch [:search-unfocus])
      (is (false? @(rf/subscribe [:search-focused])))))
-  
+
   (testing "terms-focus and terms-unfocus events"
     (rf-test/run-test-sync
      (rf/dispatch [:terms-focus])
      (is (true? @(rf/subscribe [:terms-focused])))
-     
+
      (rf/dispatch [:terms-unfocus])
      (is (false? @(rf/subscribe [:terms-focused]))))))
 
@@ -116,18 +116,18 @@
     (rf-test/run-test-sync
      (rf/dispatch [:term-change "test"])
      (is (= "test" @(rf/subscribe [:term])))))
-  
+
   (testing "selected subscription"
     (rf-test/run-test-sync
      (rf/dispatch [:term-select "Core"])
      (rf/dispatch [:term-select "DNS"])
      (is (= ["Core" "DNS"] @(rf/subscribe [:selected])))))
-  
+
   (testing "search-focused subscription"
     (rf-test/run-test-sync
      (rf/dispatch [:search-focus])
      (is (true? @(rf/subscribe [:search-focused])))))
-  
+
   (testing "terms-focused subscription"
     (rf-test/run-test-sync
      (rf/dispatch [:terms-focus])

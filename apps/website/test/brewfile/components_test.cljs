@@ -90,13 +90,13 @@
      (let [html (component-to-string (core/term-input))]
        (is (str/includes? html "search-input"))
        (is (str/includes? html "term-chooser")))))
-   
+
   (rf-test/run-test-sync
    (testing "term-input shows all options when term is empty"
      (let [html (component-to-string (core/term-input))]
        (doseq [brewfile core/brewfiles]
          (is (str/includes? html brewfile))))))
-  
+
   (rf-test/run-test-sync
    (rf/dispatch [:term-change "Co"])
    (testing "term-input filters options based on search term"
@@ -109,7 +109,7 @@
    (testing "term-selected is empty initially"
      (let [html (component-to-string (core/term-selected))]
        (is (not (str/includes? html "Core"))))))
-  
+
   (rf-test/run-test-sync
    (rf/dispatch [:term-select "Core"])
    (rf/dispatch [:term-select "DNS"])
@@ -123,7 +123,7 @@
    (testing "generate-button has correct href when no selection"
      (let [html (component-to-string (core/generate-button))]
        (is (str/includes? html "href=\"/api/generate/.txt\"")))))
-  
+
   (rf-test/run-test-sync
    (rf/dispatch [:term-select "Core"])
    (rf/dispatch [:term-select "DNS"])
