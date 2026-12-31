@@ -16,8 +16,6 @@
     --field: #202228;
     --border: #90949F;
     --code: #30323B;
-    --accent: #A2B4FF;
-    --accent-hover: #C8D2FF;
   }
 }
 
@@ -119,7 +117,7 @@ a:hover {
   font-size: 14px;
   border-radius: 3px;
   background-color: var(--accent);
-  color: var(--page);
+  color: #FFFFFF;
   text-decoration: none;
   transition: background-color 0.2s linear;
   display: flex;
@@ -127,11 +125,11 @@ a:hover {
 }
 
 .generate-button:visited {
-  color: var(--page);
+  color: #FFFFFF;
 }
 
 .generate-button:hover {
-  color: var(--page);
+  color: #FFFFFF;
   background-color: var(--accent-hover);
 }
 
